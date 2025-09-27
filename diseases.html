@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Diseases - Food Security Jordan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'natural-green': '#4a6741',
+                        'warm-brown': '#8b7355',
+                        'earth-light': '#d4c8b8',
+                        'earth-dark': '#5c4033'
+                    },
+                    fontFamily: {
+                        'sans': ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-stone-50 font-sans">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar"></div>
+    </div>
+    <div class="scroll-percentage">0% explored</div>
+
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <a href="index.html" class="text-natural-green font-bold text-lg sm:text-xl">Food Security</a>
+                <div class="hidden md:flex space-x-4 lg:space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="text-natural-green font-medium" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="langSwitch" class="text-natural-green border border-natural-green px-3 py-1 rounded hover:bg-natural-green hover:text-white transition-colors" data-lang="en">
+                        <span data-en="عربي" data-ar="English">عربي</span>
+                    </button>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-natural-green hover:bg-natural-green/10 transition-all">
+                        <span id="themeIcon" class="text-xl">🌞</span>
+                    </button>
+                    <button class="md:hidden text-gray-700 p-2" id="menuButton">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="md:hidden hidden" id="mobileMenu">
+                <div class="px-2 pt-2 pb-3 space-y-1 bg-white">
+                    <a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="block px-3 py-2 text-natural-green font-medium" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl sm:text-5xl font-bold text-center mb-6 text-earth-dark">Common Plant Diseases</h1>
+            <p class="text-xl text-center text-gray-600 max-w-3xl mx-auto">Learn about various plant diseases affecting crops in Jordan and how to identify and treat them.</p>
+        </div>
+    </header>
+
+    <!-- Diseases Content -->
+    <section class="py-12 sm:py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Bacterial Disease -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/bacterial.jpg" alt="Bacterial Disease" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-2">Bacterial Diseases</h3>
+                        <p class="text-gray-600 mb-4">Bacterial infections can cause spots, blights, and wilts in plants. Common symptoms include water-soaked lesions and bacterial ooze.</p>
+                        <div class="space-y-2">
+                            <h4 class="font-medium text-natural-green">Common Symptoms:</h4>
+                            <ul class="list-disc list-inside text-gray-600 ml-2">
+                                <li>Water-soaked spots</li>
+                                <li>Yellow halos around lesions</li>
+                                <li>Bacterial ooze</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fungal Disease -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/fungal.jpg" alt="Fungal Disease" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-2">Fungal Diseases</h3>
+                        <p class="text-gray-600 mb-4">Fungal diseases are among the most common plant diseases. They can affect all parts of plants and cause various symptoms.</p>
+                        <div class="space-y-2">
+                            <h4 class="font-medium text-natural-green">Common Types:</h4>
+                            <ul class="list-disc list-inside text-gray-600 ml-2">
+                                <li>Powdery mildew</li>
+                                <li>Root rot</li>
+                                <li>Leaf spot</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Viral Disease -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/viral.jpg" alt="Viral Disease" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-2">Viral Diseases</h3>
+                        <p class="text-gray-600 mb-4">Viral diseases can cause various symptoms and are often spread by insects. They can cause significant crop losses.</p>
+                        <div class="space-y-2">
+                            <h4 class="font-medium text-natural-green">Common Symptoms:</h4>
+                            <ul class="list-disc list-inside text-gray-600 ml-2">
+                                <li>Mosaic patterns</li>
+                                <li>Stunted growth</li>
+                                <li>Leaf curling</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More specific diseases -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/powdery.jpg" alt="Powdery Mildew" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-2">Powdery Mildew</h3>
+                        <p class="text-gray-600 mb-4">A common fungal disease that appears as a white powdery coating on leaves and stems.</p>
+                        <div class="space-y-2">
+                            <h4 class="font-medium text-natural-green">Treatment:</h4>
+                            <ul class="list-disc list-inside text-gray-600 ml-2">
+                                <li>Fungicide application</li>
+                                <li>Improve air circulation</li>
+                                <li>Reduce humidity</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/root-rot.jpg" alt="Root Rot" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-2">Root Rot</h3>
+                        <p class="text-gray-600 mb-4">A serious condition that affects plant roots, causing them to decay and eventually kill the plant.</p>
+                        <div class="space-y-2">
+                            <h4 class="font-medium text-natural-green">Prevention:</h4>
+                            <ul class="list-disc list-inside text-gray-600 ml-2">
+                                <li>Proper drainage</li>
+                                <li>Avoid overwatering</li>
+                                <li>Use sterile soil</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/mosaic.jpg" alt="Mosaic Virus" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-2">Mosaic Virus</h3>
+                        <p class="text-gray-600 mb-4">A viral disease causing mottled and streaked patterns on leaves, stunting plant growth.</p>
+                        <div class="space-y-2">
+                            <h4 class="font-medium text-natural-green">Management:</h4>
+                            <ul class="list-disc list-inside text-gray-600 ml-2">
+                                <li>Remove infected plants</li>
+                                <li>Control insects</li>
+                                <li>Use resistant varieties</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

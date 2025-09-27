@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriculture Types - Food Security Jordan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'natural-green': '#4a6741',
+                        'warm-brown': '#8b7355',
+                        'earth-light': '#d4c8b8',
+                        'earth-dark': '#5c4033'
+                    },
+                    fontFamily: {
+                        'sans': ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-stone-50 font-sans">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar"></div>
+    </div>
+    <div class="scroll-percentage">0% explored</div>
+
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <a href="index.html" class="text-natural-green font-bold text-lg sm:text-xl">Food Security</a>
+                <div class="hidden md:flex space-x-4 lg:space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="text-natural-green font-medium" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="langSwitch" class="text-natural-green border border-natural-green px-3 py-1 rounded hover:bg-natural-green hover:text-white transition-colors" data-lang="en">
+                        <span data-en="عربي" data-ar="English">عربي</span>
+                    </button>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-natural-green hover:bg-natural-green/10 transition-all">
+                        <span id="themeIcon" class="text-xl">🌞</span>
+                    </button>
+                    <button class="md:hidden text-gray-700 p-2" id="menuButton">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="md:hidden hidden" id="mobileMenu">
+                <div class="px-2 pt-2 pb-3 space-y-1 bg-white">
+                    <a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="block px-3 py-2 text-natural-green font-medium" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl sm:text-5xl font-bold text-center mb-6 text-earth-dark">Agricultural Methods</h1>
+            <p class="text-xl text-center text-gray-600 max-w-3xl mx-auto">Explore different types of agriculture practiced in Jordan and modern farming techniques.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="py-12 sm:py-20">
+        <div class="container mx-auto px-4">
+            <!-- Traditional Agriculture -->
+            <div class="mb-16">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12 text-earth-dark">Traditional Agriculture</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="img/Rainfed Agriculture.jpg" alt="Rainfed Agriculture" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-earth-dark mb-3">Rainfed Agriculture</h3>
+                            <p class="text-gray-600">Traditional farming method relying on rainfall for crop irrigation, commonly used in highland areas.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="img/Irrigated Agriculture.jpg" alt="Irrigated Agriculture" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-earth-dark mb-3">Irrigated Agriculture</h3>
+                            <p class="text-gray-600">Controlled water supply through various irrigation systems, enabling year-round crop production.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="img/Desert Agriculture.jpg" alt="Desert Agriculture" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-earth-dark mb-3">Desert Agriculture</h3>
+                            <p class="text-gray-600">Specialized farming techniques adapted to arid conditions and desert environments.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modern Farming -->
+            <div class="mb-16">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12 text-earth-dark">Modern Farming Techniques</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="img/hydroponics.jpg" alt="Hydroponics" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-earth-dark mb-3">Hydroponics</h3>
+                            <p class="text-gray-600">Soilless cultivation using nutrient-rich water solutions, ideal for urban farming.</p>
+                            <ul class="mt-4 space-y-2 text-gray-600">
+                                <li>• No soil needed</li>
+                                <li>• 90% less water usage</li>
+                                <li>• Year-round production</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="img/aeroponics.jpg" alt="Aeroponics" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-earth-dark mb-3">Aeroponics</h3>
+                            <p class="text-gray-600">Plants grown in air mist environment without soil, highly efficient water usage.</p>
+                            <ul class="mt-4 space-y-2 text-gray-600">
+                                <li>• Minimal water consumption</li>
+                                <li>• Higher yield potential</li>
+                                <li>• Clean production</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <img src="img/farming greenhouse.jpg" alt="Greenhouse Farming" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-earth-dark mb-3">Greenhouse Farming</h3>
+                            <p class="text-gray-600">Controlled environment agriculture allowing year-round production regardless of weather.</p>
+                            <ul class="mt-4 space-y-2 text-gray-600">
+                                <li>• Climate control</li>
+                                <li>• Extended growing season</li>
+                                <li>• Pest protection</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vertical Farming -->
+            <div>
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <div class="p-8 lg:p-12">
+                            <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-earth-dark">Vertical Farming</h2>
+                            <p class="text-gray-600 mb-6">A revolutionary approach to urban agriculture that maximizes space efficiency by growing crops in vertically stacked layers.</p>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-6 h-6 text-natural-green mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-bold text-natural-green mb-1">Space Efficiency</h3>
+                                        <p class="text-gray-600">Produces 95% more food per square meter compared to traditional farming</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-6 h-6 text-natural-green mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-bold text-natural-green mb-1">Resource Conservation</h3>
+                                        <p class="text-gray-600">Uses up to 95% less water through recycling systems</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-6 h-6 text-natural-green mt-1" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                    </svg>
+                                    <div>
+                                        <h3 class="font-bold text-natural-green mb-1">Year-round Production</h3>
+                                        <p class="text-gray-600">Climate-controlled environment enables continuous crop growth</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:h-auto">
+                            <img src="img/Urban Agriculture.JPG" alt="Vertical Farming" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

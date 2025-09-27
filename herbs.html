@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbs & Plants - Food Security Jordan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'natural-green': '#4a6741',
+                        'warm-brown': '#8b7355',
+                        'earth-light': '#d4c8b8',
+                        'earth-dark': '#5c4033'
+                    },
+                    fontFamily: {
+                        'sans': ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-stone-50 font-sans">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar"></div>
+    </div>
+    <div class="scroll-percentage">0% explored</div>
+
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <a href="index.html" class="text-natural-green font-bold text-lg sm:text-xl">Food Security</a>
+                <div class="hidden md:flex space-x-4 lg:space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="text-natural-green font-medium" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="langSwitch" class="text-natural-green border border-natural-green px-3 py-1 rounded hover:bg-natural-green hover:text-white transition-colors" data-lang="en">
+                        <span data-en="عربي" data-ar="English">عربي</span>
+                    </button>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-natural-green hover:bg-natural-green/10 transition-all">
+                        <span id="themeIcon" class="text-xl">🌞</span>
+                    </button>
+                    <button class="md:hidden text-gray-700 p-2" id="menuButton">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="md:hidden hidden" id="mobileMenu">
+                <div class="px-2 pt-2 pb-3 space-y-1 bg-white">
+                    <a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="block px-3 py-2 text-natural-green font-medium" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl sm:text-5xl font-bold text-center mb-6 text-earth-dark">Herbs & Plants</h1>
+            <p class="text-xl text-center text-gray-600 max-w-3xl mx-auto">Discover Jordan's diverse collection of herbs and plants, from common varieties to rare species.</p>
+        </div>
+    </header>
+
+    <!-- Plant Categories -->
+    <section class="py-12 sm:py-20">
+        <div class="container mx-auto px-4">
+            <!-- Search and Filter Section -->
+            <div id="plants-filter-container" class="mb-12">
+                <!-- Search and Filter Bar -->
+                <div class="max-w-4xl mx-auto mb-8">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <!-- Search Input -->
+                        <div class="flex-1 relative">
+                            <input type="text" id="plant-search" placeholder="Search plants by name or characteristics..." 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-natural-green focus:border-natural-green">
+                            <svg class="absolute right-3 top-3 w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+
+                        <!-- Type Filter -->
+                        <div class="md:w-48">
+                            <select id="type-filter" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-natural-green focus:border-natural-green appearance-none bg-white cursor-pointer">
+                                <option value="all">All Types</option>
+                                <option value="herb">Herbs</option>
+                                <option value="flower">Flowers</option>
+                                <option value="succulent">Succulents</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Category Tags -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button class="px-6 py-2 text-sm font-medium bg-natural-green text-white rounded-full hover:bg-natural-green/90 transition-colors" data-filter="all">
+                        All Plants
+                    </button>
+                    <button class="px-6 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-full hover:bg-natural-green/90 hover:text-white hover:border-natural-green transition-colors" data-filter="medicinal">
+                        Medicinal
+                    </button>
+                    <button class="px-6 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-full hover:bg-natural-green/90 hover:text-white hover:border-natural-green transition-colors" data-filter="decorative">
+                        Decorative
+                    </button>
+                    <button class="px-6 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-full hover:bg-natural-green/90 hover:text-white hover:border-natural-green transition-colors" data-filter="rare">
+                        Rare
+                    </button>
+                </div>
+
+                <!-- Results Count -->
+                <div class="text-center mt-4 text-gray-600">
+                    Showing <span id="results-count" class="font-medium">0</span> plants
+                </div>
+            </div>
+
+            <!-- Unified Plants Grid -->
+            <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Za'atar -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="herb" data-rarity="common" data-tags="medicinal">
+                    <div class="relative">
+                        <img src="img/zataar.jpg" alt="Za'atar" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-natural-green/90 text-white rounded-full shadow-sm">Medicinal</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Common</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Za'atar (Wild Thyme)</h3>
+                        <p class="text-sm text-natural-green italic">Thymus vulgaris</p>
+                        <p class="text-gray-600 my-4">A popular Middle Eastern herb used in traditional cuisine and known for its health benefits.</p>
+                    </div>
+                </div>
+
+                <!-- Rosemary -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="herb" data-rarity="common" data-tags="medicinal">
+                    <div class="relative">
+                        <img src="img/rosemary.jpg" alt="Rosemary" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-natural-green/90 text-white rounded-full shadow-sm">Medicinal</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Common</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Rosemary</h3>
+                        <p class="text-sm text-natural-green italic">Rosmarinus officinalis</p>
+                        <p class="text-gray-600 my-4">An aromatic herb widely used in cooking and traditional medicine.</p>
+                    </div>
+                </div>
+
+                <!-- Lavender -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="herb" data-rarity="common" data-tags="medicinal decorative">
+                    <div class="relative">
+                        <img src="img/lavender.jpg" alt="Lavender" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-natural-green/90 text-white rounded-full shadow-sm">Medicinal</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Decorative</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Lavender</h3>
+                        <p class="text-sm text-natural-green italic">Lavandula angustifolia</p>
+                        <p class="text-gray-600 my-4">A fragrant herb known for its calming properties and essential oils.</p>
+                    </div>
+                </div>
+
+                <!-- Mint -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="herb" data-rarity="common" data-tags="medicinal">
+                    <div class="relative">
+                        <img src="img/mint.jpg" alt="Mint" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-natural-green/90 text-white rounded-full shadow-sm">Medicinal</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Common</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Mint</h3>
+                        <p class="text-sm text-natural-green italic">Mentha spicata</p>
+                        <p class="text-gray-600 my-4">A refreshing herb essential in Middle Eastern cuisine and beverages.</p>
+                    </div>
+                </div>
+
+                <!-- Sage -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="herb" data-rarity="common" data-tags="medicinal">
+                    <div class="relative">
+                        <img src="img/sage.jpg" alt="Sage" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-natural-green/90 text-white rounded-full shadow-sm">Medicinal</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Common</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Sage</h3>
+                        <p class="text-sm text-natural-green italic">Salvia officinalis</p>
+                        <p class="text-gray-600 my-4">A culinary and medicinal herb with distinctive flavor and aroma.</p>
+                    </div>
+                </div>
+
+                <!-- Oregano -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="herb" data-rarity="common" data-tags="medicinal">
+                    <div class="relative">
+                        <img src="img/oregano.jpg" alt="Oregano" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-natural-green/90 text-white rounded-full shadow-sm">Medicinal</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Common</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Oregano</h3>
+                        <p class="text-sm text-natural-green italic">Origanum vulgare</p>
+                        <p class="text-gray-600 my-4">A versatile herb commonly used in Mediterranean cuisine.</p>
+                    </div>
+                </div>
+
+                <!-- Basil -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="herb" data-rarity="common" data-tags="medicinal">
+                    <div class="relative">
+                        <img src="img/basil.jpg" alt="Basil" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-natural-green/90 text-white rounded-full shadow-sm">Medicinal</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Common</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Basil</h3>
+                        <p class="text-sm text-natural-green italic">Ocimum basilicum</p>
+                        <p class="text-gray-600 my-4">A fragrant herb essential in Mediterranean and Asian cuisines.</p>
+                    </div>
+                </div>
+
+                <!-- Saffron -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="herb" data-rarity="rare" data-tags="medicinal">
+                    <div class="relative">
+                        <img src="img/saffron.jpg" alt="Saffron" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-purple-600/90 text-white rounded-full shadow-sm">Rare</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-natural-green/90 text-white rounded-full shadow-sm">Medicinal</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Saffron</h3>
+                        <p class="text-sm text-natural-green italic">Crocus sativus</p>
+                        <p class="text-gray-600 my-4">The world's most expensive spice, known for its distinctive aroma and flavor.</p>
+                    </div>
+                </div>
+
+                <!-- Desert Rose -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="succulent" data-rarity="rare" data-tags="decorative">
+                    <div class="relative">
+                        <img src="img/rose.jpg" alt="Desert Rose" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-purple-600/90 text-white rounded-full shadow-sm">Rare</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Decorative</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Desert Rose</h3>
+                        <p class="text-sm text-natural-green italic">Adenium obesum</p>
+                        <p class="text-gray-600 my-4">A unique succulent plant adapted to arid conditions, with beautiful flowers.</p>
+                    </div>
+                </div>
+
+                <!-- Black Iris -->
+                <div class="plant-item bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group" data-type="flower" data-rarity="rare" data-tags="decorative">
+                    <div class="relative">
+                        <img src="img/orchid.jpg" alt="Black Iris" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2 left-2 flex gap-2">
+                            <span class="px-2 py-1 text-xs font-medium bg-purple-600/90 text-white rounded-full shadow-sm">Rare</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-warm-brown/90 text-white rounded-full shadow-sm">Decorative</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-1">Black Iris</h3>
+                        <p class="text-sm text-natural-green italic">Iris nigricans</p>
+                        <p class="text-gray-600 my-4">Jordan's national flower, a rare and beautiful species endemic to the country.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plant Care Tips -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12 text-earth-dark">Plant Care Tips</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-stone-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-natural-green mb-4">Watering Guidelines</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• Water deeply but infrequently</li>
+                        <li>• Check soil moisture regularly</li>
+                        <li>• Adjust watering based on season</li>
+                        <li>• Use drip irrigation when possible</li>
+                    </ul>
+                </div>
+                <div class="bg-stone-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-natural-green mb-4">Soil Requirements</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• Well-draining soil mix</li>
+                        <li>• Regular fertilization</li>
+                        <li>• pH level monitoring</li>
+                        <li>• Organic matter addition</li>
+                    </ul>
+                </div>
+                <div class="bg-stone-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-natural-green mb-4">Maintenance Tips</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>• Regular pruning</li>
+                        <li>• Pest monitoring</li>
+                        <li>• Proper spacing</li>
+                        <li>• Seasonal care adjustments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

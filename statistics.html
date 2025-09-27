@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Statistics - Food Security Jordan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'natural-green': '#4a6741',
+                        'warm-brown': '#8b7355',
+                        'earth-light': '#d4c8b8',
+                        'earth-dark': '#5c4033'
+                    },
+                    fontFamily: {
+                        'sans': ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-stone-50 font-sans">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar"></div>
+    </div>
+    <div class="scroll-percentage">0% explored</div>
+
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <a href="index.html" class="text-natural-green font-bold text-lg sm:text-xl">Food Security</a>
+                <div class="hidden md:flex space-x-4 lg:space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="text-natural-green font-medium" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="langSwitch" class="text-natural-green border border-natural-green px-3 py-1 rounded hover:bg-natural-green hover:text-white transition-colors" data-lang="en">
+                        <span data-en="عربي" data-ar="English">عربي</span>
+                    </button>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-natural-green hover:bg-natural-green/10 transition-all">
+                        <span id="themeIcon" class="text-xl">🌞</span>
+                    </button>
+                    <button class="md:hidden text-gray-700 p-2" id="menuButton" aria-label="Toggle menu"></button>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="md:hidden hidden" id="mobileMenu">
+                <div class="px-2 pt-2 pb-3 space-y-1 bg-white">
+                    <a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="block px-3 py-2 text-natural-green font-medium" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl sm:text-5xl font-bold text-center mb-6 text-earth-dark">Agricultural Statistics in Jordan</h1>
+            <p class="text-xl text-center text-gray-600 max-w-3xl mx-auto">Comprehensive data and analysis of Jordan's agricultural sector, focusing on production, land usage, and food security indicators.</p>
+        </div>
+    </header>
+
+    <!-- Statistics Content -->
+    <section class="py-12 sm:py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                    <canvas id="agricultureChart" class="filter drop-shadow-md"></canvas>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-yellow-100 via-white to-green-100 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-1">
+                        <div class="text-5xl font-bold text-natural-green mb-3 animate-pulse">70%</div>
+                        <div class="text-xl font-semibold text-earth-dark mb-2">Arable Land</div>
+                        <p class="text-gray-600 mt-2">Percentage of land suitable for agricultural purposes</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-100 via-white to-warm-brown/20 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-1">
+                        <div class="text-5xl font-bold text-warm-brown mb-3 animate-pulse">30%</div>
+                        <div class="text-xl font-semibold text-earth-dark mb-2">Self-Sufficiency Rate</div>
+                        <p class="text-gray-600 mt-2">Current food self-sufficiency level in Jordan</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-100 via-white to-yellow-100 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-1">
+                        <div class="text-5xl font-bold text-natural-green mb-3 animate-pulse">85%</div>
+                        <div class="text-xl font-semibold text-earth-dark mb-2">Water Efficiency</div>
+                        <p class="text-gray-600 mt-2">Modern irrigation systems efficiency rate</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-warm-brown/20 via-white to-orange-100 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 text-center transform hover:-translate-y-1">
+                        <div class="text-5xl font-bold text-warm-brown mb-3 animate-pulse">45%</div>
+                        <div class="text-xl font-semibold text-earth-dark mb-2">Agricultural GDP</div>
+                        <p class="text-gray-600 mt-2">Contribution to national GDP</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agricultural Trends -->
+            <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+                <h2 class="text-2xl font-bold mb-6 text-earth-dark">Agricultural Growth Trends</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="col-span-2">
+                        <canvas id="growthTrendsChart" class="w-full"></canvas>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <h4 class="font-bold text-natural-green mb-2">Year-over-Year Growth</h4>
+                            <p class="text-gray-600 text-sm">Agricultural sector showing consistent growth of 15% annually over the past 5 years</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <h4 class="font-bold text-natural-green mb-2">Export Growth</h4>
+                            <p class="text-gray-600 text-sm">Agricultural exports increased by 25% in 2024, reaching $850M in value</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <h4 class="font-bold text-natural-green mb-2">Technology Adoption</h4>
+                            <p class="text-gray-600 text-sm">Smart farming technology adoption rate increased by 40% in the last two years</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Agricultural Indicators -->
+            <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+                <h2 class="text-2xl font-bold mb-6 text-earth-dark">Key Agricultural Indicators</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-natural-green">Production Statistics</h3>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Annual Crop Production</span>
+                                <span class="font-medium">2.5M tons</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Organic Farming Area</span>
+                                <span class="font-medium">15,000 hectares</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Greenhouse Coverage</span>
+                                <span class="font-medium">5,000 hectares</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Protected Agriculture Area</span>
+                                <span class="font-medium">8,500 hectares</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Average Yield per Hectare</span>
+                                <span class="font-medium">4.2 tons</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 text-natural-green">Resource Utilization</h3>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Water Usage in Agriculture</span>
+                                <span class="font-medium">60% of total</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Renewable Water Resources</span>
+                                <span class="font-medium">15%</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Agricultural Employment</span>
+                                <span class="font-medium">20% of workforce</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Modern Irrigation Coverage</span>
+                                <span class="font-medium">75% of farms</span>
+                            </li>
+                            <li class="flex justify-between items-center border-b pb-2">
+                                <span class="text-gray-600">Energy Usage Efficiency</span>
+                                <span class="font-medium">82%</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sustainability Metrics -->
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold mb-6 text-earth-dark">Sustainability & Innovation</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 bg-stone-50 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4 text-natural-green">Environmental Impact</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">40% reduction in chemical fertilizer use</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">30% decrease in water waste</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">65% renewable energy adoption</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4 text-natural-green">Technology Integration</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">85% farms using smart sensors</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">60% automated irrigation systems</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">45% using AI for crop management</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4 text-natural-green">Future Initiatives</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">100% renewable energy by 2030</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">90% water recycling target</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-natural-green mt-1 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-600">50% increase in organic farming</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Chart JavaScript -->
+    <script>
+        // Growth Trends Chart
+        const growthTrendsCtx = document.getElementById('growthTrendsChart').getContext('2d');
+        new Chart(growthTrendsCtx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [{
+                    label: 'Agricultural Growth (%)',
+                    data: [8, 10, 12, 13.5, 15, 17],
+                    borderColor: '#4a6741',
+                    tension: 0.3,
+                    fill: false
+                },
+                {
+                    label: 'Export Value (Million $)',
+                    data: [500, 580, 650, 720, 850, 920],
+                    borderColor: '#8b7355',
+                    tension: 0.3,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

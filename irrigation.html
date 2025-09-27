@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irrigation Methods - Food Security Jordan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'natural-green': '#4a6741',
+                        'warm-brown': '#8b7355',
+                        'earth-light': '#d4c8b8',
+                        'earth-dark': '#5c4033'
+                    },
+                    fontFamily: {
+                        'sans': ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-stone-50 font-sans">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar"></div>
+    </div>
+    <div class="scroll-percentage">0% explored</div>
+
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <a href="index.html" class="text-natural-green font-bold text-lg sm:text-xl">Food Security</a>
+                <div class="hidden md:flex space-x-4 lg:space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="text-natural-green font-medium" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="langSwitch" class="text-natural-green border border-natural-green px-3 py-1 rounded hover:bg-natural-green hover:text-white transition-colors" data-lang="en">
+                        <span data-en="عربي" data-ar="English">عربي</span>
+                    </button>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-natural-green hover:bg-natural-green/10 transition-all">
+                        <span id="themeIcon" class="text-xl">🌞</span>
+                    </button>
+                    <button class="md:hidden text-gray-700 p-2" id="menuButton">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="md:hidden hidden" id="mobileMenu">
+                <div class="px-2 pt-2 pb-3 space-y-1 bg-white">
+                    <a href="index.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="block px-3 py-2 text-natural-green font-medium" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="block px-3 py-2 text-gray-700 hover:text-natural-green" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl sm:text-5xl font-bold text-center mb-6 text-earth-dark">Modern Irrigation Systems</h1>
+            <p class="text-xl text-center text-gray-600 max-w-3xl mx-auto">Discover efficient irrigation methods that help conserve water while maximizing crop yield.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="py-12 sm:py-20">
+        <div class="container mx-auto px-4">
+            <!-- Featured Irrigation Systems -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/Drip Irrigation.jpg" alt="Drip Irrigation" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-3">Drip Irrigation</h3>
+                        <p class="text-gray-600 mb-4">A highly efficient irrigation method that delivers water directly to plant roots, minimizing water waste and maximizing absorption.</p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                95% Water Efficiency
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Reduced Evaporation
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Precise Water Control
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/Sprinkler System.jpg" alt="Sprinkler Irrigation" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-3">Sprinkler Irrigation</h3>
+                        <p class="text-gray-600 mb-4">Automated sprinkler systems that distribute water evenly across crops, simulating natural rainfall patterns.</p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Wide Coverage Area
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Automated Operation
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Even Distribution
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <img src="img/Smart-irrigation.jpg" alt="Smart Irrigation" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-earth-dark mb-3">Smart Irrigation</h3>
+                        <p class="text-gray-600 mb-4">IoT-based systems that use sensors and data analytics to optimize water usage based on real-time conditions.</p>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Weather Integration
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Soil Moisture Sensing
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Remote Monitoring
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Water Conservation Section -->
+            <div class="bg-white rounded-lg shadow-sm p-8 mb-16">
+                <h2 class="text-2xl font-bold text-earth-dark mb-6">Water Conservation Impact</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Water Savings</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Traditional Irrigation</span>
+                                <span class="text-warm-brown font-medium">40-50% Efficiency</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Drip Irrigation</span>
+                                <span class="text-natural-green font-medium">90-95% Efficiency</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Smart Systems</span>
+                                <span class="text-natural-green font-medium">85-90% Efficiency</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Environmental Benefits</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Reduced Water Wastage
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Lower Energy Consumption
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-natural-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"></path>
+                                </svg>
+                                Minimized Soil Erosion
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost Analysis Section -->
+            <div class="bg-white rounded-lg shadow-sm p-8 mb-16">
+                <h2 class="text-2xl font-bold text-earth-dark mb-6">Investment and Returns</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-stone-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Initial Costs</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">$</span>
+                                <div>
+                                    <span class="font-medium">Drip System:</span>
+                                    <p class="text-gray-600 text-sm">$1,500-3,000 per hectare</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">$</span>
+                                <div>
+                                    <span class="font-medium">Sprinkler System:</span>
+                                    <p class="text-gray-600 text-sm">$2,000-4,000 per hectare</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">$</span>
+                                <div>
+                                    <span class="font-medium">Smart System:</span>
+                                    <p class="text-gray-600 text-sm">$3,500-6,000 per hectare</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-stone-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Annual Returns</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">↑</span>
+                                <div>
+                                    <span class="font-medium">Water Savings:</span>
+                                    <p class="text-gray-600 text-sm">30-50% reduction in water costs</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">↑</span>
+                                <div>
+                                    <span class="font-medium">Yield Increase:</span>
+                                    <p class="text-gray-600 text-sm">20-30% higher crop yields</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">↓</span>
+                                <div>
+                                    <span class="font-medium">Labor Costs:</span>
+                                    <p class="text-gray-600 text-sm">40% reduction in labor expenses</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-stone-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-natural-green mb-4">ROI Timeline</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">→</span>
+                                <div>
+                                    <span class="font-medium">Drip System:</span>
+                                    <p class="text-gray-600 text-sm">1-2 years payback period</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">→</span>
+                                <div>
+                                    <span class="font-medium">Sprinkler System:</span>
+                                    <p class="text-gray-600 text-sm">2-3 years payback period</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-natural-green font-bold mr-2">→</span>
+                                <div>
+                                    <span class="font-medium">Smart System:</span>
+                                    <p class="text-gray-600 text-sm">2-4 years payback period</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Implementation Guide -->
+            <div class="bg-white rounded-lg shadow-sm p-8 mb-16">
+                <h2 class="text-2xl font-bold text-earth-dark mb-6">Implementation Guide</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Planning Phase</h3>
+                        <div class="space-y-4">
+                            <div class="bg-stone-50 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">Site Assessment</h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li>• Soil type and topography analysis</li>
+                                    <li>• Water source evaluation</li>
+                                    <li>• Climate conditions assessment</li>
+                                    <li>• Crop water requirements calculation</li>
+                                </ul>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">System Selection</h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li>• Crop type compatibility</li>
+                                    <li>• Field size and shape consideration</li>
+                                    <li>• Budget allocation</li>
+                                    <li>• Labor availability assessment</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Installation Tips</h3>
+                        <div class="space-y-4">
+                            <div class="bg-stone-50 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">Key Components</h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li>• Water source and pump system</li>
+                                    <li>• Filtration units</li>
+                                    <li>• Main and sub-main lines</li>
+                                    <li>• Control valves and pressure regulators</li>
+                                </ul>
+                            </div>
+                            <div class="bg-stone-50 p-4 rounded-lg">
+                                <h4 class="font-bold mb-2">Maintenance Schedule</h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li>• Regular system inspection</li>
+                                    <li>• Filter cleaning and replacement</li>
+                                    <li>• Leak detection and repair</li>
+                                    <li>• Seasonal system adjustments</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Resources -->
+            <div class="bg-white rounded-lg shadow-sm p-8">
+                <h2 class="text-2xl font-bold text-earth-dark mb-6">Support and Resources</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 bg-stone-50 rounded-lg">
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Technical Support</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li>• Expert consultation services</li>
+                            <li>• Installation assistance</li>
+                            <li>• Maintenance training</li>
+                            <li>• Troubleshooting guides</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-lg">
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Financial Aid</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li>• Government subsidies</li>
+                            <li>• Agricultural loans</li>
+                            <li>• Grant programs</li>
+                            <li>• Tax incentives</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-lg">
+                        <h3 class="text-xl font-bold text-natural-green mb-4">Training Programs</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li>• System operation workshops</li>
+                            <li>• Water management courses</li>
+                            <li>• Maintenance certification</li>
+                            <li>• Online learning resources</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

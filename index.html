@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Security Jordan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'natural-green': '#4a6741',
+                        'warm-brown': '#8b7355',
+                        'earth-light': '#d4c8b8',
+                        'earth-dark': '#5c4033'
+                    },
+                    fontFamily: {
+                        'sans': ['Tajawal', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-stone-50 font-sans">
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br from-natural-green/90 to-warm-brown/90 backdrop-blur-sm">
+        <div class="text-center">
+            <!-- Logo Container -->
+            <div class="splash-logo mb-8 transform-gpu">
+                <svg class="w-24 h-24 mx-auto" viewBox="0 0 100 100">
+                    <circle class="logo-circle" cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path class="logo-leaf" d="M50 20C35 20 25 35 25 50C25 65 35 80 50 80C65 80 75 65 75 50C75 35 65 20 50 20Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+            <!-- Site Name -->
+            <h1 class="text-4xl font-bold text-white mb-4 tracking-wider splash-text">Food Security</h1>
+            <!-- Loading Bar -->
+            <div class="w-48 h-1 mx-auto bg-white/20 rounded-full overflow-hidden">
+                <div class="loading-bar h-full w-0 bg-white rounded-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar"></div>
+    </div>
+    <div class="scroll-percentage">0% explored</div>
+
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <a href="index.html" class="text-natural-green font-bold text-lg sm:text-xl">Food Security</a>
+                <div class="hidden md:flex space-x-4 lg:space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-natural-green transition-colors" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="langSwitch" class="text-natural-green border border-natural-green px-3 py-1 rounded hover:bg-natural-green hover:text-white transition-colors" data-lang="en">
+                        <span data-en="عربي" data-ar="English">عربي</span>
+                    </button>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-natural-green hover:bg-natural-green/10 transition-all">
+                        <span id="themeIcon" class="text-xl">🌞</span>
+                    </button>
+                    <button class="md:hidden text-gray-700 p-2" id="menuButton">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="md:hidden hidden fixed inset-x-0 top-14 z-50" id="mobileMenu">
+                <div class="px-2 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-sm shadow-lg rounded-b-lg mx-4">
+                    <a href="index.html" class="block px-4 py-3 text-gray-700 hover:text-natural-green hover:bg-gray-50 rounded-lg transition-all" data-en="Home" data-ar="الرئيسية">Home</a>
+                    <a href="statistics.html" class="block px-4 py-3 text-gray-700 hover:text-natural-green hover:bg-gray-50 rounded-lg transition-all" data-en="Statistics" data-ar="الإحصائيات">Statistics</a>
+                    <a href="irrigation.html" class="block px-4 py-3 text-gray-700 hover:text-natural-green hover:bg-gray-50 rounded-lg transition-all" data-en="Irrigation" data-ar="الري">Irrigation</a>
+                    <a href="herbs.html" class="block px-4 py-3 text-gray-700 hover:text-natural-green hover:bg-gray-50 rounded-lg transition-all" data-en="Plants" data-ar="النباتات">Plants</a>
+                    <a href="agriculture.html" class="block px-4 py-3 text-gray-700 hover:text-natural-green hover:bg-gray-50 rounded-lg transition-all" data-en="Agriculture" data-ar="الزراعة">Agriculture</a>
+                    <a href="diseases.html" class="block px-4 py-3 text-gray-700 hover:text-natural-green hover:bg-gray-50 rounded-lg transition-all" data-en="Plant Diseases" data-ar="أمراض النباتات">Plant Diseases</a>
+                    <a href="360.html" class="block px-4 py-3 text-gray-700 hover:text-natural-green hover:bg-gray-50 rounded-lg transition-all" data-en="360° Tours" data-ar="جولات 360°">360° Tours</a>
+                    <a href="contact.html" class="block px-4 py-3 text-gray-700 hover:text-natural-green hover:bg-gray-50 rounded-lg transition-all" data-en="Contact" data-ar="اتصل بنا">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen relative overflow-hidden">
+        <!-- Slideshow Container -->
+        <div class="slideshow-container h-screen relative">
+            <!-- Slide 1 -->
+            <div class="slide fade absolute inset-0">
+                <img src="https://images.pexels.com/photos/2252584/pexels-photo-2252584.jpeg" 
+                     alt="Beautiful Farmland" 
+                     class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide fade absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                     alt="Modern Agriculture" 
+                     class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide fade absolute inset-0">
+                <img src="https://images.pexels.com/photos/2886937/pexels-photo-2886937.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+                     alt="Jordan Agriculture" 
+                     class="w-full h-full object-cover">
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide fade absolute inset-0">
+                <img src="https://images.pexels.com/photos/2255903/pexels-photo-2255903.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+                     alt="Grain Storage Silos" 
+                     class="w-full h-full object-cover">
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide fade absolute inset-0">
+                <img src="https://images.pexels.com/photos/1267325/pexels-photo-1267325.jpeg?auto=compress&cs=tinysrgb&w=1920" 
+                     alt="Sustainable Agriculture" 
+                     class="w-full h-full object-cover">
+            </div>
+
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-black/40"></div>
+
+            <!-- Navigation Arrows -->
+            <button class="absolute left-4 top-1/2 -translate-y-1/2 z-20 text-white hover:text-natural-green transition-colors" onclick="changeSlide(-1)">
+                <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                </svg>
+            </button>
+            <button class="absolute right-4 top-1/2 -translate-y-1/2 z-20 text-white hover:text-natural-green transition-colors" onclick="changeSlide(1)">
+                <svg class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M10.59 6L12 7.41 17.17 12l-5.17 4.59L12 18l6-6z"/>
+                </svg>
+            </button>
+
+            <!-- Content Overlay -->
+            <div class="absolute inset-0 flex items-center justify-center z-10">
+                <div class="text-center px-4 w-full max-w-4xl mx-auto">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight" data-en="Food Security in Jordan" data-ar="الأمن الغذائي في الأردن">Food Security in Jordan</h1>
+                    <p class="text-lg sm:text-xl md:text-2xl text-white mb-6 md:mb-8 leading-relaxed" data-en="Building a Sustainable Agricultural Future" data-ar="نحو مستقبل زراعي مستدام">Building a Sustainable Agricultural Future</p>
+                    <button id="discoverBtn" class="discover-more-btn bg-natural-green text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg transition-all inline-block text-base sm:text-lg overflow-hidden relative group" data-en="Discover More" data-ar="اكتشف المزيد">
+                        <span class="discover-text relative z-10 inline-flex items-center">
+                            Discover More
+                            <svg class="w-5 h-5 ml-2 transform group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </span>
+                        <span class="discover-overlay absolute inset-0 bg-natural-green"></span>
+                    </button>
+                    
+                    <style>
+                        @keyframes buttonPulse {
+                            0%, 100% { transform: scale(1); }
+                            50% { transform: scale(1.05); }
+                        }
+                        
+                        @keyframes textShine {
+                            0% { background-position: -100%; }
+                            100% { background-position: 100%; }
+                        }
+
+                        @keyframes overlayGlow {
+                            0%, 100% { background: linear-gradient(45deg, #4a6741, #6b8f5e); }
+                            50% { background: linear-gradient(45deg, #6b8f5e, #4a6741); }
+                        }
+                        
+                        .discover-more-btn {
+                            animation: buttonPulse 3s ease-in-out infinite;
+                        }
+                        
+                        .discover-text {
+                            background: linear-gradient(to right, #ffffff 20%, #a8f0c6 30%, #ffffff 70%);
+                            background-size: 200% auto;
+                            background-clip: text;
+                            -webkit-background-عclip: text;
+                            -webkit-text-fill-color: transparent;
+                            animation: textShine 3s linear infinite;
+                        }
+                        
+                        .discover-overlay {
+                            animation: overlayGlow 4s linear infinite;
+                            opacity: 0.2;
+                        }
+                    </style>
+                </div>
+            </div>
+
+            <!-- Navigation Dots -->
+            <div class="absolute bottom-8 left-0 right-0 flex justify-center gap-2 z-20">
+                <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors dot" onclick="currentSlide(0)"></button>
+                <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors dot" onclick="currentSlide(1)"></button>
+                <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors dot" onclick="currentSlide(2)"></button>
+                <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors dot" onclick="currentSlide(3)"></button>
+                <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors dot" onclick="currentSlide(4)"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Food Security Section -->
+    <section id="statistics" class="py-20 sm:py-24 md:py-32 bg-gradient-to-b from-white to-stone-50">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-2 bg-natural-green/10 text-natural-green rounded-full text-sm font-semibold mb-4">Our Mission</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-earth-dark leading-tight mb-6">About Food Security in Jordan</h2>
+                <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">Our mission is to promote sustainable agriculture and ensure food security in Jordan through education, research, and innovative farming practices.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+                <div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition-all duration-500">
+                    <img src="https://images.pexels.com/photos/265216/pexels-photo-265216.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+                         alt="Jordanian Farmland" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-2">Sustainable Future</h3>
+                        <p class="text-white/90">Building a resilient agricultural ecosystem</p>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100">
+                        <div class="flex items-center mb-6">
+                            <span class="inline-block p-3 bg-natural-green/10 rounded-xl mr-4">
+                                <svg class="w-6 h-6 text-natural-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </span>
+                            <h3 class="text-2xl font-bold text-natural-green">Strategic Initiatives</h3>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center space-x-4 p-4 bg-natural-green/5 rounded-xl">
+                                <svg class="w-6 h-6 text-natural-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span class="text-gray-700">Implementation of smart irrigation systems to optimize water usage</span>
+                            </li>
+                            <li class="flex items-center space-x-4 p-4 bg-natural-green/5 rounded-xl">
+                                <svg class="w-6 h-6 text-natural-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span class="text-gray-700">Development of drought-resistant crop varieties</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100">
+                        <div class="flex items-center mb-6">
+                            <span class="inline-block p-3 bg-natural-green/10 rounded-xl mr-4">
+                                <svg class="w-6 h-6 text-natural-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </span>
+                            <h3 class="text-2xl font-bold text-natural-green">Current Achievements</h3>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center space-x-4 p-4 bg-natural-green/5 rounded-xl">
+                                <svg class="w-6 h-6 text-natural-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                                <span class="text-gray-700">Increased local food production by 25% in the last year</span>
+                            </li>
+                            <li class="flex items-center space-x-4 p-4 bg-natural-green/5 rounded-xl">
+                                <svg class="w-6 h-6 text-natural-green flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                </svg>
+                                <span class="text-gray-700">Reduced water consumption in agriculture by 30%</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="stat-card relative overflow-hidden bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+                    <div class="absolute top-0 right-0 w-32 h-32 -mr-8 -mt-8 bg-natural-green/10 rounded-full"></div>
+                    <div class="relative">
+                        <div class="text-5xl font-bold text-natural-green mb-4">70%</div>
+                        <p class="text-xl font-semibold text-gray-800 mb-2">Arable Land Utilization</p>
+                        <p class="text-gray-600">Efficiently managed farmland for optimal yield</p>
+                    </div>
+                </div>
+                <div class="stat-card relative overflow-hidden bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+                    <div class="absolute top-0 right-0 w-32 h-32 -mr-8 -mt-8 bg-natural-green/10 rounded-full"></div>
+                    <div class="relative">
+                        <div class="text-5xl font-bold text-natural-green mb-4">85%</div>
+                        <p class="text-xl font-semibold text-gray-800 mb-2">Water Efficiency</p>
+                        <p class="text-gray-600">Smart irrigation systems optimization</p>
+                    </div>
+                </div>
+                <div class="stat-card relative overflow-hidden bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
+                    <div class="absolute top-0 right-0 w-32 h-32 -mr-8 -mt-8 bg-natural-green/10 rounded-full"></div>
+                    <div class="relative">
+                        <div class="text-5xl font-bold text-natural-green mb-4">95%</div>
+                        <p class="text-xl font-semibold text-gray-800 mb-2">Modern Farming</p>
+                        <p class="text-gray-600">Advanced agricultural techniques adopted</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-20 sm:py-24 md:py-32 bg-gradient-to-b from-stone-50 to-white relative overflow-hidden">
+        <!-- Background Decorative Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-natural-green/5 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-natural-green/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-2 bg-natural-green/10 text-natural-green rounded-full text-sm font-semibold mb-4">Explore & Learn</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-earth-dark mb-6">Discover Our Categories</h2>
+                <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">From advanced irrigation techniques to local plant life, explore the core areas of our sustainable agriculture mission.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Modern Irrigation -->
+                <a href="irrigation.html" class="group">
+                    <div class="relative bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+                        <div class="absolute top-0 right-0 m-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-sm font-medium">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                Smart Systems
+                            </span>
+                        </div>
+                        <div class="h-48 rounded-xl overflow-hidden mb-6">
+                            <img src="img/Drip Irrigation.jpg" alt="Irrigation" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-700">
+                        </div>
+                        <h3 class="text-2xl font-bold text-earth-dark mb-3 group-hover:text-natural-green transition-colors">Modern Irrigation</h3>
+                        <p class="text-gray-600">Efficient water conservation and smart irrigation systems for sustainable farming.</p>
+                        <div class="mt-6 flex items-center text-natural-green font-semibold">
+                            <span>Learn More</span>
+                            <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Herbs & Plants -->
+                <a href="herbs.html" class="group">
+                    <div class="relative bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+                        <div class="absolute top-0 right-0 m-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-medium">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                </svg>
+                                Biodiversity
+                            </span>
+                        </div>
+                        <div class="h-48 rounded-xl overflow-hidden mb-6">
+                            <img src="img/herbs.jpg" alt="Plants" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-700">
+                        </div>
+                        <h3 class="text-2xl font-bold text-earth-dark mb-3 group-hover:text-natural-green transition-colors">Herbs & Plants</h3>
+                        <p class="text-gray-600">Discover Jordan's diverse collection of local and exotic plant species.</p>
+                        <div class="mt-6 flex items-center text-natural-green font-semibold">
+                            <span>Learn More</span>
+                            <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Agriculture -->
+                <a href="agriculture.html" class="group">
+                    <div class="relative bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+                        <div class="absolute top-0 right-0 m-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 text-sm font-medium">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                                </svg>
+                                Innovation
+                            </span>
+                        </div>
+                        <div class="h-48 rounded-xl overflow-hidden mb-6">
+                            <img src="img/farming greenhouse.jpg" alt="Agriculture" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-700">
+                        </div>
+                        <h3 class="text-2xl font-bold text-earth-dark mb-3 group-hover:text-natural-green transition-colors">Agriculture Types</h3>
+                        <p class="text-gray-600">Explore modern farming methods and innovative agricultural technologies.</p>
+                        <div class="mt-6 flex items-center text-natural-green font-semibold">
+                            <span>Learn More</span>
+                            <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Plant Diseases -->
+                <a href="diseases.html" class="group">
+                    <div class="relative bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100">
+                        <div class="absolute top-0 right-0 m-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-medium">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                                Protection
+                            </span>
+                        </div>
+                        <div class="h-48 rounded-xl overflow-hidden mb-6">
+                            <img src="img/bacterial.jpg" alt="Plant Diseases" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-700">
+                        </div>
+                        <h3 class="text-2xl font-bold text-earth-dark mb-3 group-hover:text-natural-green transition-colors">Plant Diseases</h3>
+                        <p class="text-gray-600">Learn to identify and effectively treat common plant diseases.</p>
+                        <div class="mt-6 flex items-center text-natural-green font-semibold">
+                            <span>Learn More</span>
+                            <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Our Virtual Tours Section -->
+    <section id="virtual-tour" class="relative py-32 sm:py-40">
+        <div class="absolute inset-0">
+            <img src="https://images.pexels.com/photos/145685/pexels-photo-145685.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+                 class="w-full h-full object-cover" 
+                 alt="Virtual Tour Background">
+            <div class="absolute inset-0 bg-gradient-to-r from-natural-green/90 to-natural-green/70"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="inline-block px-4 py-2 bg-white/20 text-white rounded-full text-sm font-semibold mb-6 backdrop-blur-sm">360° Experience</span>
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-8 leading-tight">Experience Our Virtual Tours</h2>
+                <p class="text-xl text-white/90 max-w-2xl mx-auto mb-12 leading-relaxed">Step into our immersive 360° tours and explore the agricultural landscapes of Jordan from anywhere in the world.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <a href="360.html" class="group inline-flex items-center px-8 py-4 bg-white text-natural-green rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        <span class="mr-3">Start Virtual Tour</span>
+                        <svg class="w-6 h-6 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="group inline-flex items-center px-8 py-4 bg-white/10 backdrop-blur-sm text-white rounded-full font-semibold hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Watch Preview</span>
+                    </a>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+                    <!-- Interactive Experience -->
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl text-white border border-white/20">
+                        <div class="bg-white/20 p-3 rounded-xl inline-block mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Interactive Experience</h3>
+                        <p class="text-white/80">Fully immersive 360° views with interactive hotspots</p>
+                    </div>
+
+                    <!-- High Quality -->
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl text-white border border-white/20">
+                        <div class="bg-white/20 p-3 rounded-xl inline-block mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">High Quality</h3>
+                        <p class="text-white/80">Crystal clear imagery with detailed information</p>
+                    </div>
+
+                    <!-- Easy Navigation -->
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-2xl text-white border border-white/20">
+                        <div class="bg-white/20 p-3 rounded-xl inline-block mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Easy Navigation</h3>
+                        <p class="text-white/80">Simple controls for seamless exploration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
